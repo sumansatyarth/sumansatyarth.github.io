@@ -111,15 +111,18 @@
     .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid var(--line); border-radius: 50%; }
     .orbit::before { inset: 25px; }
     .orbit::after { inset: 55px; border-style: dashed; opacity: .55; }
-    .monogram {
-      position: relative; z-index: 1; width: 238px; height: 238px; border-radius: 32px; display: grid; place-items: center;
-      background: linear-gradient(145deg, #14263c, #0c111b 62%); border: 1px solid rgba(88, 183, 255, .35);
-      box-shadow: var(--shadow), inset 0 0 42px rgba(88, 183, 255, .08); transform: rotate(-3deg);
+    .hero-photo-card {
+      position: relative; z-index: 1; width: min(300px, 72vw); aspect-ratio: 1; border-radius: 25px;
+      background: linear-gradient(145deg, #e8edf4, #a8bfd8); border: 1px solid rgba(88, 183, 255, .3);
+      box-shadow: var(--shadow); isolation: isolate;
     }
-    html[data-theme="light"] .monogram { background: linear-gradient(145deg, #dbeeff, #f8fbff 62%); }
-    .monogram span { font-size: 6.6rem; font-weight: 850; letter-spacing: -.12em; color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); background-clip: text; transform: rotate(3deg); }
+    .hero-photo-card::before {
+      content: ""; position: absolute; z-index: -1; inset: -13px; border-radius: 30px;
+      background: linear-gradient(145deg, rgba(88,183,255,.36), rgba(88,183,255,.06)); transform: rotate(-7deg);
+    }
+    .hero-photo-card img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; border-radius: inherit; }
     .float-tag { position: absolute; z-index: 2; padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); font-size: .78rem; font-weight: 700; white-space: nowrap; }
-    .tag-top { top: 54px; right: 4%; }
+    .tag-top { top: 18px; right: 4%; }
     .tag-bottom { bottom: 48px; left: 2%; }
     .tag-bottom span { color: var(--accent); }
     .scroll-cue { margin-top: 28px; text-align: center; color: var(--muted); font: .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; }
@@ -174,8 +177,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-art { min-height: 350px; order: -1; }
       .orbit { width: 290px; height: 290px; }
-      .monogram { width: 205px; height: 205px; }
-      .monogram span { font-size: 5.7rem; }
+      .hero-photo-card { width: min(280px, 72vw); }
       .tag-top { top: 25px; right: 9%; }
       .tag-bottom { bottom: 24px; left: 8%; }
       .scroll-cue { display: none; }
@@ -194,10 +196,9 @@
       h1 { font-size: clamp(3.45rem, 17vw, 5rem); }
       .hero-art { min-height: 300px; }
       .orbit { width: 250px; height: 250px; }
-      .monogram { width: 175px; height: 175px; border-radius: 27px; }
-      .monogram span { font-size: 4.8rem; }
+      .hero-photo-card { width: min(230px, 68vw); border-radius: 22px; }
       .float-tag { font-size: .69rem; }
-      .tag-top { right: 0; top: 17px; }
+      .tag-top { right: 0; top: 2px; }
       .tag-bottom { left: 0; bottom: 14px; }
       section { padding: 68px 0; }
       .about-grid, .project-grid, .achievement-grid, .skills-grid { grid-template-columns: 1fr; }
@@ -243,9 +244,9 @@
             <a href="https://github.com/sumansatyarth" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.71-1.47-2.48-.28-5.08-1.24-5.08-5.53 0-1.22.44-2.22 1.15-3.01-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.79 1.15 1.79 1.15 3.01 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>github.com/sumansatyarth</a>
           </div>
         </div>
-        <div class="hero-art reveal visible" aria-label="Suman Kumar initials graphic">
+        <div class="hero-art reveal visible" aria-label="Suman Kumar portrait">
           <div class="orbit" aria-hidden="true"></div>
-          <div class="monogram" aria-hidden="true"><span>SK</span></div>
+          <div class="hero-photo-card"><img src="suman-kumar-headshot.png" alt="Portrait of Suman Kumar in a suit"></div>
           <div class="float-tag tag-top">✦ Open to internship opportunities</div>
           <div class="float-tag tag-bottom"><span>◉</span> MCA ’28 · PCCOE</div>
         </div>
